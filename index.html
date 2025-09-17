@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adc Marcenaria</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="particulas"></div>
+    <nav class="navegacao">
+        <ul class="menu">
+            <li>
+                <a href="#inicio" class="menu-link">Início</a>
+                <a href="#sobre" class="menu-link">Sobre</a>
+                <a href="#projetos" class="menu-link">Projetos</a>
+                <a href="#contatos" class="menu-link">Contatos</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="#inicio" class="cabecalho">
+        <img src="./img/fotopai.jpeg" alt="foto de perfil" class="foto-perfil">
+        <h1>Antonio Crastechini</h1>
+        <p class="cabecalho-sub-titulo">Dono e marceneiro</p>
+    </main>
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">Estou há mais de 25 anos na área da marceinaria, projetando e mudando a vida de vários ambientes. Desenho e projeto cada detalhe fornecendo ao cliente conforto e satisfação.</p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projetos-card" >
+                <img src="./img/cozinha.jpeg" alt="Foto cozinha" class="projetos-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos">Cozinha planejada</h3>
+                    <p class="paragrafo-projetos">Cozinha planejada em tons de cinza, com armários superiores e inferiores, puxadores pretos e espaço otimizado para eletrodomésticos embutidos.</p>
+                </div>
+            </div>
+            <div class="projetos-card" >
+                <img src="./img/armario.jpeg" alt="Foto armario" class="projetos-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos">Armario planejado</h3>
+                    <p class="paragrafo-projetos">Móvel planejado moderno em preto, com frigobar integrado e prateleiras suspensas, perfeito para área de café ou apoio no escritório.</p>
+                </div>
+            </div>
+            <div class="projetos-card" >
+                <img src="./img/guardaroupa.jpeg" alt="Foto guarda roupa" class="projetos-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos">Event+</h3>
+                    <p class="paragrafo-projetos">Guarda-roupa planejado com portas de correr em acabamento claro, trazendo praticidade e elegância ao ambiente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form id="formulario" class="formulario-contato" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite sua mensagem" id="mensagem" rows="6"></textarea>
+            </div>
+            <button type="submit" class="botao-form">Enviar WhatsApp</button>
+        </form>
+    </section>
+
+    <script>
+
+
+        function enviarWhats(event) {
+
+            event.preventDefault()
+
+            const nome = document.getElementById('nome').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const telefone = '5511978212311'
+
+            const texto = `Olá! Me chamo ${nome}, ${mensagem}`
+            const msgFormatada = encodeURIComponent(texto)
+
+            const url = `https://wa.me/${telefone}?text=${msgFormatada}`
+
+            window.open(url, '_blank')
+        }
+
+    </script>
+
+</body>
+</html>
